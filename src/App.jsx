@@ -1,6 +1,11 @@
 import './App.css';
+import ChatEntry from './components/ChatEntry';
+import messages from './data/messages.json';
+import ChatLog from './components/ChatLog';
 
 const App = () => {
+
+
   return (
     <div id="App">
       <header>
@@ -9,6 +14,8 @@ const App = () => {
       <main>
         {/* Wave 01: Render one ChatEntry component
         Wave 02: Render ChatLog component */}
+        {/* <ChatEntry entries={messages}/> */}
+        <ChatLog entries={messages}/>
       </main>
     </div>
   );
