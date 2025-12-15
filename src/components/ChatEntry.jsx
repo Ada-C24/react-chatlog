@@ -1,21 +1,43 @@
 import './ChatEntry.css';
+import PropTypes from 'prop-types';
+import TimeStamp from './TimeStamp';
 
-const ChatEntry = () => {
+const ChatEntry = (props) => {
+  const { sender, body, timeStamp, liked, onMessageLike, id, localSender } = props;
+  // console.log('Received TimeStamp:', timeStamp);
+
+  const heartIcon = liked ? '❤️' : '🤍';
+
+  const handleLikeClick = () => {
+    onMessageLike(props.id);
+  };
+
+  const isLocal = sender === localSender;
+  const alignmentClass = isLocal ? 'local' : 'remote';
+  const entryClassName = `chat-entry ${alignmentClass}`;
+
   return (
-    // Replace the outer tag name with a semantic element that fits our use case
-    <replace-with-relevant-semantic-element className="chat-entry local">
-      <h2 className="entry-name">Replace with name of sender</h2>
+    <section className={entryClassName}>
+    {/* className is dynamically set based on whether the sender is the local user */}
+      <h2 className="entry-name">{sender}</h2>
       <section className="entry-bubble">
-        <p>Replace with body of ChatEntry</p>
-        <p className="entry-time">Replace with TimeStamp component</p>
-        <button className="like">🤍</button>
+        <p>{body}</p>
+        <p className="entry-time">
+          <TimeStamp time={timeStamp}/>
+        </p>
+        <button onClick={handleLikeClick} className='like'>{heartIcon}</button>
       </section>
-    </replace-with-relevant-semantic-element>
+    </section>
   );
 };
 
 ChatEntry.propTypes = {
-  // Fill with correct proptypes
+  sender: PropTypes.string.isRequired,
+  body: PropTypes.string.isRequired,
+  timeStamp: PropTypes.string.isRequired,
+  liked: PropTypes.bool.isRequired,
+  onMessageLike: PropTypes.func.isRequired,
+  id: PropTypes.number.isRequired,
 };
 
 export default ChatEntry;
