@@ -2,8 +2,7 @@ import ChatEntry from './ChatEntry';
 import './ChatLog.css';
 import PropTypes from 'prop-types';
 
-const ChatLog = ({ entries, toggleLikeChoice, senderColors}) => {
-
+const ChatLog = ({ entries, toggleLikeChoice = () => {}, senderColors = {} }) => {
   const chatEntryComponents = entries.map(entry => {
     return (
       <ChatEntry
@@ -14,13 +13,13 @@ const ChatLog = ({ entries, toggleLikeChoice, senderColors}) => {
         timeStamp={entry.timeStamp}
         toggleLikeChoice={toggleLikeChoice}
         liked={entry.liked}
-        color={senderColors[entry.sender]}
+        color={senderColors?.[entry.sender]}
       />
     );
   });
 
   return (
-    <ul>
+    <ul className="chat-log">
       {chatEntryComponents}
     </ul>
   );
@@ -36,9 +35,8 @@ ChatLog.propTypes = {
       liked: PropTypes.bool.isRequired,
     })
   ).isRequired,
-  toggleLikeChoice: PropTypes.func.isRequired,
-  senderColors: PropTypes.object.isRequired,
+  toggleLikeChoice: PropTypes.func,
+  senderColors: PropTypes.object,
 };
-
 
 export default ChatLog;
