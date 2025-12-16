@@ -98,3 +98,13 @@ button {
 .chat-entry.remote .entry-bubble:hover::before {
   background-color: #a9f6f6;
 }
+
+.red {
+  color: #ff0000;
+  font-weight: bold;
+}
+
+.green {
+  color: green;
+  font-weight: bold;
+}
