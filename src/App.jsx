@@ -3,7 +3,7 @@ import messages from './data/messages.json';
 import ChatLog from './components/ChatLog';
 import { useState } from 'react';
 
-const senderColors = {
+const SENDER_COLORS = {
   Vladimir: 'red',
   Estragon: 'green',
 };
@@ -15,7 +15,7 @@ const App = () => {
     setChatMessages(chatMessages => {
       return chatMessages.map(message => {
         if (message.id === id) {
-          return { ...message, liked: !message.liked};
+          return { ...message, liked: !message.liked };
         } else {
           return message;
         }
@@ -31,14 +31,14 @@ const App = () => {
   return (
     <div id="App">
       <header>
-        <h1 className='header'>{headerTitle}</h1>
+        <h1 className="header">{headerTitle}</h1>
       </header>
-      <main className='main'>
-        <p id='heartWidget'>{countLikes} ❤️s</p>
+      <main className="main">
+        <p id="heartWidget">{countLikes} ❤️s</p>
         <ChatLog
           entries={chatMessages}
           toggleLikeChoice={toggleLikeChoice}
-          senderColors={senderColors}
+          senderColors={SENDER_COLORS}
         />
       </main>
     </div>
