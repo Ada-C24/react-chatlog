@@ -2,11 +2,11 @@ import './ChatEntry.css';
 import PropTypes from 'prop-types';
 import TimeStamp from './TimeStamp';
 
-const ChatEntry = ({ id, sender, body, timeStamp, toggleLikeChoice, liked, color}) => {
+const ChatEntry = ({ id, sender, body, timeStamp, toggleLikeChoice, liked, color }) => {
   const isLocal = sender === 'Vladimir';
   return (
     // Replace the outer tag name with a semantic element that fits our use case
-    <li className={`chat-entry ${isLocal ? 'local' : 'remote'}`}>
+    <article className={`chat-entry ${isLocal ? 'local' : 'remote'}`}>
       <h2 className="entry-name">{sender}</h2>
       <section className={`entry-bubble ${color}`}>
         <p>{body}</p>
@@ -15,7 +15,7 @@ const ChatEntry = ({ id, sender, body, timeStamp, toggleLikeChoice, liked, color
         </span>
         <button className="like" onClick={() => toggleLikeChoice(id)}>{liked ? '❤️' : '🤍'}</button>
       </section>
-    </li>
+    </article>
   );
 };
 

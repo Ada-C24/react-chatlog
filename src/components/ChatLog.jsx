@@ -19,9 +19,9 @@ const ChatLog = ({ entries, toggleLikeChoice = () => {}, senderColors = {} }) =>
   });
 
   return (
-    <ul className="chat-log">
+    <section className="chat-log">
       {chatEntryComponents}
-    </ul>
+    </section>
   );
 };
 

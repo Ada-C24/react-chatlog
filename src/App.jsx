@@ -32,9 +32,9 @@ const App = () => {
     <div id="App">
       <header>
         <h1 className="header">{headerTitle}</h1>
+        <section id="heartWidget" className="widget">{countLikes} ❤️s</section>
       </header>
       <main className="main">
-        <p id="heartWidget">{countLikes} ❤️s</p>
         <ChatLog
           entries={chatMessages}
           toggleLikeChoice={toggleLikeChoice}
