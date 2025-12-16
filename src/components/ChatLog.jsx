@@ -31,7 +31,7 @@ ChatLog.propTypes = {
     timeStamp: PropTypes.string.isRequired,
     liked: PropTypes.bool.isRequired,
   })).isRequired,
-  onLikeEntry: PropTypes.func.isRequired,
+  onLikeEntry: PropTypes.func,
 
 };
 export default ChatLog;
