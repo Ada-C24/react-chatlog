@@ -1,21 +1,40 @@
 import './ChatEntry.css';
+import PropTypes from 'prop-types';
+import TimeStamp from './TimeStamp';
 
-const ChatEntry = () => {
+const ChatEntry = (props) => {
+  const isLocal = props.sender === props.localSender;
+  const entryClass = isLocal ? 'local' : 'remote';
+  const isLiked = props.isLiked ? '❤️' : '🤍';
+  const isLikedButtonClicked = () => {
+    props.onToggleHeart(props.id);
+  };
+
+  const fontColor = isLocal ? props.fontColorForLocalSender : props.fontColorForRemoteSender;
+
   return (
-    // Replace the outer tag name with a semantic element that fits our use case
-    <replace-with-relevant-semantic-element className="chat-entry local">
-      <h2 className="entry-name">Replace with name of sender</h2>
+    <article className={`chat-entry ${entryClass}`}>
+      <h2 className="entry-name">{props.sender}</h2>
       <section className="entry-bubble">
-        <p>Replace with body of ChatEntry</p>
-        <p className="entry-time">Replace with TimeStamp component</p>
-        <button className="like">🤍</button>
+        <p className={`entry-body ${fontColor}`}>{props.body}</p>
+        <div className="entry-attributes">
+          <p className="entry-time">
+            <TimeStamp time={props.timeStamp} />
+          </p>
+          <button className="like" onClick={isLikedButtonClicked}>{isLiked}</button>
+        </div>
       </section>
-    </replace-with-relevant-semantic-element>
+    </article>
   );
 };
 
-ChatEntry.propTypes = {
-  // Fill with correct proptypes
-};
-
 export default ChatEntry;
+
+ChatEntry.propTypes = {
+  sender: PropTypes.string.isRequired,
+  body: PropTypes.string.isRequired,
+  timeStamp: PropTypes.string.isRequired,
+  localSender: PropTypes.string,
+  isLiked: PropTypes.bool,
+  onToggleHeart: PropTypes.func,
+};
