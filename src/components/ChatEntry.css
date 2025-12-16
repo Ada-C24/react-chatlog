@@ -36,10 +36,17 @@ button {
 }
 
 .chat-entry .entry-time {
+  display: block; 
   color: #bbb;
   font-size: x-small;
   margin-bottom: 0.1rem;
   margin-right: 0.5rem;
+}
+
+.chat-entry .like {
+  display: block;
+  margin-top: 0.3rem;
+  margin-left: auto;
 }
 
 /* Chat bubble arrow styling */

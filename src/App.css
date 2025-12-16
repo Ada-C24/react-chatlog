@@ -18,6 +18,7 @@
   padding-right: 2em;
   padding-bottom: 5rem;
   padding-top: 10rem;
+  text-align: center;
 }
 
 #App h1 {
@@ -31,7 +32,7 @@
 }
 
 #App .widget {
-  display: inline-block;
+  display: block;
   line-height: 0.5em;
   border-radius: 10px;
   color: black;
@@ -42,7 +43,16 @@
 
 #App #heartWidget {
   font-size: 1.5em;
-  margin: 1em
+  margin: 1em;
+  padding-top: 1em;
+  padding-bottom: 0.8em;
+}
+
+#App header h1,
+#App #heartWidget {
+  line-height: 3rem; 
+  margin: 0;
+  padding: 0;
 }
 
 #App span {
