@@ -58,9 +58,9 @@ const App = () => {
         </ChatEntry> */}
         {/* Wave 01: Render one ChatEntry component
         Wave 02: Render ChatLog component */}
-        <ul>
+        
           <ChatLog entries={entries} onLike={toggleLike} color={color} users={users}></ChatLog>
-        </ul>
+        
       </main>
     </div>
   );
