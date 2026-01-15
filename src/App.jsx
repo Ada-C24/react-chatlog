@@ -6,21 +6,31 @@ import ChatLog from './components/ChatLog';
 
 const countTotalLikes = (messageData) => {
   return messageData.reduce((acc, entry) => acc + entry.liked, 0);
+  //explain what reduce is doing here
+  //
+};
+
+const toggleLike = (messageId) => {
+  return {
+    ...messageId,
+    liked: !messageId.liked,
+  };
 };
 
 const App = () => {
 
-  const [messageData, setMessages] = useState(messagesJSON);
+  const [messageData, setMessagesData] = useState(messagesJSON);
 
   const likeMessage = (messageId) => {
-    const entries = messageData.map((entry) => {
-      if (entry.id === messageId) {
-        return { ...entry, liked: !entry.liked };
-      } else {
-        return entry;
-      }
+    setMessagesData((prevMessagesData) => {
+      return prevMessagesData.map((entry) => {
+        if (entry.id === messageId) {
+          return toggleLike(entry);
+        } else {
+          return entry;
+        }
+      });
     });
-    setMessages(entries);
   };
 
   const likeCount = countTotalLikes(messageData);
@@ -32,11 +42,23 @@ const App = () => {
     return new Set(senderNames);
   };
 
+  const setHeaderTitle = (messageData) => {
+    const senderNames = Array.from(findSenderNames(messageData));
+    return senderNames.reduce((acc, name, index) => {
+      if (index === senderNames.length - 1 && index !== 0) {
+        return `${acc} and ${name}`;
+      } else if (index === 0) {
+        return name;
+      } else {
+        return `${acc}, ${name}`;
+      }
+    }, '');
+  };
 
   return (
     <div id="App">
       <header>
-        <h1>Chat Between {Array.from(findSenderNames(messageData)).join(' and ')}</h1>
+        <h1>{setHeaderTitle(messageData)}</h1>
         <section id="widget">
           <h2>
             {likeCount} ❤️s
