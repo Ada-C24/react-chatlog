@@ -12,7 +12,7 @@ const App = () => {
       prevEntries.map((entry) =>
         entry.id === id
           ? { ...entry, liked: !entry.liked }
-          :entry
+          : entry
       )
     );
   };

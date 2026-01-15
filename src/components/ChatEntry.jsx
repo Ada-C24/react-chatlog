@@ -15,8 +15,10 @@ const ChatEntry = ({
   const entryClass = `chat-entry ${isLocal ? 'local' : 'remote'}`;
 
   return (
-    <div className={entryClass}>
-      <h2 className="entry-name">{sender}</h2>
+    <article className={entryClass}>
+      <header>
+        <h2 className="entry-name">{sender}</h2>
+      </header>
 
       <section className="entry-bubble">
         <p>{body}</p>
@@ -32,7 +34,7 @@ const ChatEntry = ({
           {liked ? '❤️' : '🤍'}
         </button>
       </section>
-    </div>
+    </article>
   );
 };
 
@@ -41,7 +43,7 @@ ChatEntry.propTypes = {
   sender: PropTypes.string.isRequired,
   body: PropTypes.string.isRequired,
   timeStamp: PropTypes.string.isRequired,
-  liked: PropTypes.bool,
+  liked: PropTypes.bool.isRequired,
   onToggleLike: PropTypes.func,
   isLocal: PropTypes.bool,
 };
