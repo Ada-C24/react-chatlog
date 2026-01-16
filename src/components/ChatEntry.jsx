@@ -1,21 +1,64 @@
 import './ChatEntry.css';
+import PropTypes from 'prop-types';
 
-const ChatEntry = () => {
+import TimeStamp from './TimeStamp';
+
+const ChatEntry = ({
+  id,
+  sender,
+  body,
+  timeStamp,
+  liked,
+  role,
+  color,
+  onClickHeart
+}) => {
+
+  const clickHeart = () => {
+    onClickHeart(id);
+  };
+
+  const displayHeart = liked ? '❤️': '🤍';
+
+  const roleClass =
+    role === 'local'
+      ? 'chat-entry local'
+      : 'chat-entry remote';
+
   return (
-    // Replace the outer tag name with a semantic element that fits our use case
-    <replace-with-relevant-semantic-element className="chat-entry local">
-      <h2 className="entry-name">Replace with name of sender</h2>
+    <article
+      className={roleClass}
+      id={id}
+    >
+      <h2 className="entry-name">{sender}</h2>
+
       <section className="entry-bubble">
-        <p>Replace with body of ChatEntry</p>
-        <p className="entry-time">Replace with TimeStamp component</p>
-        <button className="like">🤍</button>
+        <p className={color}>{body}</p>
+
+        <p className="entry-time">
+          <TimeStamp time={timeStamp}/>
+        </p>
+
+        <button
+          className="like"
+          onClick={clickHeart}
+        >
+          {displayHeart}
+        </button>
       </section>
-    </replace-with-relevant-semantic-element>
+    </article>
   );
 };
 
 ChatEntry.propTypes = {
-  // Fill with correct proptypes
+  id: PropTypes.number.isRequired,
+  sender: PropTypes.string.isRequired,
+  body: PropTypes.string.isRequired,
+  timeStamp: PropTypes.string.isRequired,
+  liked: PropTypes.bool.isRequired,
+  role: PropTypes.string,
+  color: PropTypes.string,
+  onClickHeart: PropTypes.func,
 };
 
 export default ChatEntry;

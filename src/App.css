@@ -17,7 +17,7 @@
   padding-left: 2em;
   padding-right: 2em;
   padding-bottom: 5rem;
-  padding-top: 10rem;
+  padding-top: 12rem;
 }
 
 #App h1 {
@@ -28,6 +28,13 @@
 
 #App header section {
   background-color: #e0ffff;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-around;
 }
 
 #App .widget {
@@ -45,8 +52,9 @@
   margin: 1em
 }
 
-#App span {
-  display: inline-block
+#App mark {
+  display: inline-block;
+  background-color: transparent;
 }
 
 .red {
