@@ -3,9 +3,9 @@ import ChatEntry from './ChatEntry';
 import PropTypes from 'prop-types';
 
 const ChatLog = ({ entries, onClickHeart }) => {
-  const chatEntryComponents = entries.map((msgData, index) => {
+  const chatEntryComponents = entries.map((msgData) => {
     return (
-      <li key={index}>
+      <li key={msgData.id}>
         <ChatEntry
           id={msgData.id}
           sender={msgData.sender}

@@ -2,7 +2,7 @@ import data from './data/messages.json'
 
 const localOrRemote = (data) => {
   for (const msg of data) {
-    msg.sender === 'Estragon' ? msg.role = 'remote': msg.role = 'local';
+    msg.sender === data[1].sender ? msg.role = 'remote': msg.role = 'local';
   } return data;
 };
 

@@ -7,11 +7,19 @@ import { dataUpdated } from './dataUtilities';
 
 const App = () => {
   const [messages, setMessages] = useState(dataUpdated);
+  const [localColor, setLocalColor] = useState('green');
+  const [remoteColor, setRemoteColor] = useState('blue');
 
-  const ESTRAGON = messages[1];
-  const VLADIMIR = messages[0];
+  const REMOTE = messages[1];
+  const LOCAL = messages[0];
 
-  const numHearts = messages.filter((msg) => msg.liked).length;
+  const ifLiked = (total, msg) => {
+    if (msg && msg.liked) {
+      return total + 1;
+    } return total;
+  };
+
+  const numHearts = messages.reduce(ifLiked, 0);
 
   const handleClickHeart = (messageId) => {
     setMessages(prevMsgs =>
@@ -39,22 +47,22 @@ const App = () => {
 
         <h1>
           Chat Between{' '}
-          <mark className={VLADIMIR.color}>{VLADIMIR.sender}</mark> and{' '}
-          <mark className={ESTRAGON.color}>{ESTRAGON.sender}</mark>
+          <mark className={LOCAL.color}>{LOCAL.sender}</mark> and{' '}
+          <mark className={REMOTE.color}>{REMOTE.sender}</mark>
         </h1>
 
         <section className='status'>
           <ColorChoice
-            name={VLADIMIR.sender}
-            color={VLADIMIR.color}
+            name={LOCAL.sender}
+            color={LOCAL.color}
             onClickColor={handleClickColor}
           />
 
           <h2>{numHearts} ❤️s</h2>
 
           <ColorChoice
-            name={ESTRAGON.sender}
-            color={ESTRAGON.color}
+            name={REMOTE.sender}
+            color={REMOTE.color}
             onClickColor={handleClickColor}
           />
         </section>
